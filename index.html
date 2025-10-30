@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <!-- CSS external file link -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+     
+<body>
+
+   <!-- Header -->
+    <header>
+        <h1> Daftar Kegiatan </h1>
+    </header>
+
+    <!-- Isi Konten -->
+     <main>
+        <!-- Kotak Form : Untuk memasukkan list daftar kegiatan dan tanggal -->
+         <section> 
+            <form>
+                <!-- Kotak daftar kegiatan -->
+                 <input type="text" id="todo-input" placeholder="Things to-do">
+
+                 <!-- Kotak input tanggal-->
+                  <input type="date" id="todo-date" placeholder="When the due date">
+            </form>
+            <button type="submit" id="add todo-btn"> </button>
+         </section>
+
+        <!-- Action Section/Baris Perintah -->
+        <section class="flex justify-between my-4">
+            <!-- Button Hapus Semua-->
+            <button class="border p-2 rounded bg-red-500 text-white" id="clear-all-btn"> Hapus Semua </button>
+            <!-- Button Filter -->
+             <button class="border p-2 rounded bg-purple-500 text-white" id="filter-todos-btn"> Filter </button>
+        </section> 
+
+        <!-- To-do List Section/List Daftar Kegiatan -->
+        <section> 
+            <ul id="todo-list">
+                <!-- Daftar kegiatan akan muncul disini-->
+                 <li> Daftar Kegiatan Belum Ada </li>
+            </ul>
+        </section>
+     </main>
+
+     <!-- Javascript External Link -->
+      <script src="js\script.js"></script>
+</body>
+</html>
