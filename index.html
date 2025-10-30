@@ -7,6 +7,9 @@
     <title>Document</title>
 
     <!-- CSS external file link -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- CSS Tailwind-->
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 </head>
      
@@ -14,21 +17,21 @@
 
    <!-- Header -->
     <header>
-        <h1> Daftar Kegiatan </h1>
+        <h1 class="text-3xl font-bold"> Daftar Kegiatan </h1>
     </header>
 
     <!-- Isi Konten -->
      <main>
-        <!-- Kotak Form : Untuk memasukkan list daftar kegiatan dan tanggal -->
+        <!-- Form Section/Kotak Form : Untuk memasukkan list daftar kegiatan dan tanggal -->
          <section> 
             <form>
-                <!-- Kotak daftar kegiatan -->
-                 <input type="text" id="todo-input" placeholder="Things to-do">
+                <!-- Todo Input/Kotak daftar kegiatan -->
+                 <input class="border p-2 rounded " type="text" id="todo-input" placeholder="Things to-do">
 
-                 <!-- Kotak input tanggal-->
-                  <input type="date" id="todo-date" placeholder="When the due date">
+                 <!-- Date Input/Kotak input tanggal-->
+                  <input class="border p-2 rounded" type="date" id="todo-date" placeholder="When the due date">
             </form>
-            <button type="submit" id="add todo-btn"> </button>
+            <button type="submit" id="add todo-btn"> Submit </button>
          </section>
 
         <!-- Action Section/Baris Perintah -->
@@ -47,6 +50,9 @@
             </ul>
         </section>
      </main>
+
+     <!-- Footer -->
+      <footer></footer>
 
      <!-- Javascript External Link -->
       <script src="js\script.js"></script>
