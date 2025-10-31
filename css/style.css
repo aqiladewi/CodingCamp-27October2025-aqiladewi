@@ -1,5 +1,226 @@
+/* === GLOBAL BACKGROUND === */
+/* BODY: center horizontal, posisi vertikal ke atas (tidak menabrak header) */
 body {
-    justify-items: center;
-    align-content: center;
-    height: 100vh;
+    background: linear-gradient(135deg, #1C1F4A, #5C2E7E);
+    min-height: 100vh;
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding: 0;
+    color: #fff;
+
+    /* Susun elemen secara kolom */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center; /* center horizontal */
+}
+
+/* === MAIN CONTAINER === */
+.todo-container {
+    max-width: 650px;
+    width: 100%;
+    background: rgba(255,255,255,0.14);
+    backdrop-filter: blur(10px);
+    border-radius: 16px;
+    padding: 26px;
+    box-shadow: 0 6px 26px rgba(0,0,0,0.25);
+}
+
+/* === HEADER === */
+header {
+    width: 100%;
+    max-width: 650px;
+    text-align: center;
+    padding: 20px 0 10px;
+    margin-bottom: 10px;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 1.8rem;
+    font-weight: 700;
+    font-family: Playfair Display;
+}
+
+/* === INPUT STYLE === */
+input {
+    background: rgba(255,255,255,0.92);
+    color: #232323;
+    padding: 10px 14px;
+    border: 2px solid #1C1F4A;
+    border-radius: 10px;
+    font-weight: 500;
+}
+
+input:focus {
+    border-color: #5C2E7E;
+}
+
+/* Placeholder normal */
+#todo-input::placeholder {
+    color: rgba(35,35,35,0.45);
+    font-style: italic;
+}
+
+/* === PLACEHOLDER DATE === */
+input[type="date"] {
+    position: relative;
+    color: #232323;
+}
+
+input[type="date"]:not(:focus):before {
+    content: attr(placeholder);
+    color: rgba(35,35,35,0.45);
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-style: italic;
+    pointer-events: none;
+}
+
+input[type="date"]:focus:before,
+input[type="date"]:valid:before {
+    content: "";
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(0.3);
+    cursor: pointer;
+}
+
+/* === SUBMIT BUTTON === */
+button {
+    background: #5C2E7E;
+    border: 2px solid #c397e3;
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-weight: bold;
+    color: #fff;
+    transition: .2s;
+}
+
+button:hover {
+    opacity: .85;
+    transform: scale(1.05);
+}
+
+/* === ACTION BUTTONS LAYOUT (CENTER & CLEAN) === */
+section.flex {
+    width: 100%;
+    display: flex;
+    justify-content: center; /* pusatkan tombol */
+    gap: 12px; /* jarak antar tombol */
+    margin: 12px 0 20px;
+}
+
+/* === ACTION BUTTONS STYLE === */
+section.flex button {
+    background: #5C2E7E;
+    border: 2px solid #c397e3;
+    width: 44px;
+    height: 44px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: .2s ease;
+    font-size: 1.2rem; /* icon jadi lebih jelas */
+}
+
+/* Hover effect */
+section.flex button:hover {
+    transform: scale(1.12);
+    opacity: 0.8;
+}
+
+/* Icon warna putih */
+section.flex button i {
+    color: #fff;
+    font-size: 1.2rem;
+}
+
+/* Mobile optimization */
+@media (max-width: 480px) {
+    section.flex button {
+        width: 40px;
+        height: 40px;
+        font-size: 1rem;
+    }
+}
+
+/* === LIST HEADER === */
+#todo-List .table-header {
+    background: #1C1F4A;
+    display: grid;
+    grid-template-columns: 1.8fr 1.4fr 100px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    margin-bottom: 6px;
+    font-weight: bold;
+    text-align: center;
+}
+
+/* === LIST ITEMS === */
+#todo-List li.todo-item {
+    background: #E1C6E7;
+    color: #232323;
+    display: grid;
+    grid-template-columns: 1.8fr 1.4fr 100px;
+    gap: 6px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    margin: 6px 0;
+    border-left: 5px solid #5C2E7E;
+    transition: .2s;
+}
+
+#todo-List li.todo-item:hover {
+    transform: translateX(6px);
+}
+
+/* === EDIT & DELETE BUTTONS === */
+#todo-List button:nth-child(1) {
+    background: #0B7285;
+    color: #fff;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    font-size: 0.85rem;
+    border-radius: 6px;
+}
+
+#todo-List button:nth-child(2) {
+     background: #C92A2A;
+    color: #fff;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    font-size: 0.85rem;
+    border-radius: 6px;
+}
+
+
+
+/* === MOBILE FRIENDLY === */
+@media (max-width: 480px) {
+    #todo-List .table-header,
+    #todo-List li.todo-item {
+        grid-template-columns: 1.5fr 1fr 75px;
+        font-size: 0.85rem;
+    }
+    header h1 {
+        font-size: 1.45rem;
+    }
+    button {
+        padding: 8px 12px;
+    }
+}
+
+/* Untuk layar kecil jangan paksa besar padding atas 
+@media (max-width: 480px) {
+    body { padding: 18px 10px; }
+    header { margin-bottom: 12px; }
+    .todo-container { padding: 18px; }
 }

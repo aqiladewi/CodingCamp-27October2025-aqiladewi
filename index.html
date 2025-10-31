@@ -9,52 +9,72 @@
     <!-- CSS external file link -->
     <link rel="stylesheet" href="css/style.css">
 
-    <!-- CSS Tailwind-->
+    <!-- CSS Tailwind -->
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <!-- CSS Icon -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
 </head>
      
 <body>
 
-   <!-- Header -->
-    <header>
-        <h1 class="text-3xl font-bold"> Daftar Kegiatan </h1>
-    </header>
+<!-- Header -->
+     <header>
+       <h1 class="text-3xl font-bold"> My To-do List </h1>
+ </header>
 
-    <!-- Isi Konten -->
-     <main>
-        <!-- Form Section/Kotak Form : Untuk memasukkan list daftar kegiatan dan tanggal -->
-         <section> 
-            <form>
-                <!-- Todo Input/Kotak daftar kegiatan -->
-                 <input class="border p-2 rounded " type="text" id="todo-input" placeholder="Things to-do">
-
-                 <!-- Date Input/Kotak input tanggal-->
-                  <input class="border p-2 rounded" type="date" id="todo-date" placeholder="When the due date">
-            </form>
-            <button type="submit" id="add todo-btn"> Submit </button>
-         </section>
-
-        <!-- Action Section/Baris Perintah -->
-        <section class="flex justify-between my-4">
-            <!-- Button Hapus Semua-->
-            <button class="border p-2 rounded bg-red-500 text-white" id="clear-all-btn"> Hapus Semua </button>
-            <!-- Button Filter -->
-             <button class="border p-2 rounded bg-purple-500 text-white" id="filter-todos-btn"> Filter </button>
-        </section> 
-
-        <!-- To-do List Section/List Daftar Kegiatan -->
+<!-- Isi Konten -->
+    <main class="todo-container">
+    <!-- Form Section/Kotak Form : Untuk memasukkan list daftar kegiatan dan tanggal -->
         <section> 
-            <ul id="todo-list">
-                <!-- Daftar kegiatan akan muncul disini-->
-                 <li> Daftar Kegiatan Belum Ada </li>
-            </ul>
+         <form class="flex gap-2">
+            <!-- Todo Input/Kotak daftar kegiatan -->
+                <input class="basis-2/3 border p-2 rounded " type="text" id="todo-input" placeholder="Things to-do">
+            <!-- Date Input/Kotak input tanggal-->
+                <input class="basis-2/3 border p-2 rounded" type="date" id="todo-date">
+            <!-- Add button-->
+            <button type="button" onclick="addTodo()" id="add-Todo-btn"
+                class="basis-1/3 bg-blue-500 text-white rounded px-4 flex items-center justify-center">
+                <i class="bi bi-plus-lg text-xl"></i>
+            </button>
+            </form>
+          
         </section>
-     </main>
 
-     <!-- Footer -->
-      <footer></footer>
+    <!-- Action Section/Baris Perintah -->
+    <section class="flex gap-3">
+        <!-- Button Hapus Semua-->
+        <button class="border p-2 rounded text-white" id="clear-all-btn"><i class="bi bi-trash3-fill" title="Hapus Semua Data" aria-label="Hapus Semua Data"></i></button>
+        <!-- Buttun Undo Filter-->
+         <button class="border p-2 rounded text-white" id="reset-filter-btn" title="Hapus Filter" aria-label="Hapus Filter"><i class="bi bi-arrow-counterclockwise"></i></button>
+        <!-- Button Filter -->
+         <button class="border p-2 rounded text-white" id="filter-todos-btn" title="Filter Kegiatan" aria-label="Filter Kegiatan"><i class="bi bi-funnel"></i></button>
+    </section> 
 
-     <!-- Javascript External Link -->
-      <script src="js\script.js"></script>
+    <!-- To-do List Section/List Daftar Kegiatan -->
+    <section> 
+        <ul id="todo-List">
+            <!-- Header Tabel -->
+            <li class="table-header">
+            <span>Kegiatan</span>
+            <span>Tanggal</span>
+            <span>Aksi</span>
+            </li>
+
+            <!-- Default tampil saat data kosong -->
+            <li id="empty-info" class="text-gray-100 italic text-center"> <!--empty-info digunakan JS untuk menunjukkan tampil hilang-->
+            Belum ada kegiatan
+            </li>
+        </ul>
+        
+    </section>
+ </main>
+
+ <!-- Footer -->
+    <footer></footer>
+
+<!-- Javascript External Link -->
+  <script src="js\script.js"></script>
+
 </body>
 </html>
